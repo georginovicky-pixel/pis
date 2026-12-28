@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анна Белова — Студия маникюра и взгляда | Нягань</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F5; --surface: #FFFFFF; --surface-soft: #F3EAE8;
+      --text: #261D1E; --text-muted: #786668; --accent: #C97A7E;
+      --border: rgba(38, 29, 30, 0.08); --shadow: 0 10px 25px rgba(38, 29, 30, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #161112; --surface: #211A1B; --surface-soft: #2B2224;
+      --text: #F7EFEF; --text-muted: #A89698; --accent: #D88A8E;
+      --border: rgba(255, 255, 255, 0.08); --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; transition: 0.3s; }
+    h1, h2, .logo, .stat-num { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+    .container { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+    header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 24px; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+    .btn-small, .btn-primary { background: var(--accent); color: #fff; text-decoration: none; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-small { padding: 8px 15px; font-size: 13px; }
+    .btn-primary { padding: 14px 24px; font-size: 15px; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 14px 20px; border-radius: 50px; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .hero { text-align: center; padding: 26px 0 32px; }
+    .badge { display: inline-block; background: var(--surface-soft); color: var(--accent); padding: 6px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; margin-bottom: 14px; }
+    .hero-avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin: 0 auto 14px; display: block; }
+    .hero h1 { font-size: 36px; margin-bottom: 10px; line-height: 1.1; }
+    .hero p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+    .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 32px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 8px; text-align: center; box-shadow: var(--shadow); }
+    .stat-num { font-size: 24px; color: var(--accent); }
+    .stat-label { font-size: 11px; color: var(--text-muted); }
+    section { margin-bottom: 36px; }
+    .section-title { font-size: 30px; text-align: center; margin-bottom: 4px; }
+    .section-sub { text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
+    .tabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 50px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .service-card, .review-card, .booking-box, .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 10px; }
+    .service-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .service-card h3 { font-size: 15px; margin-bottom: 3px; }
+    .service-card p { font-size: 12px; color: var(--text-muted); }
+    .service-price { font-weight: 700; color: var(--accent); display: block; margin-bottom: 6px; text-align: right; }
+    .select-btn { background: var(--surface-soft); color: var(--text); border: none; padding: 6px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery-item { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-tag { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.65); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 50px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .form-control { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .success-msg { display: none; background: var(--surface-soft); border: 1px solid var(--accent); border-radius: 14px; padding: 14px; text-align: center; margin-top: 12px; font-size: 13px; }
+    footer { text-align: center; padding: 16px 0 32px; font-size: 12px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">ANNA <span>BEAUTY</span></a>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <a href="#booking" class="btn-small">Записаться</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">📍 г. Нягань • Студия в центре</span>
+      <img src="https://unsplash.com" alt="Мастер" class="hero-avatar">
+      <h1>Идеальный маникюр<br>и выразительный взгляд</h1>
+      <p>Сертифицированный мастер. Стерильный инструмент по СанПиН, премиум-материалы и носка покрытия без сколов до 4 недель.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">✨ Записаться онлайн</a>
+        <a href="#prices" class="btn-secondary">Прайс-лист</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat-card"><div class="stat-num">4+ года</div><div class="stat-label">опыт работы</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">стерильно</div></div>
+      <div class="stat-card"><div class="stat-num">5.0 ★</div><div class="stat-label">рейтинг</div></div>
+    </div>
+
+    <section id="prices">
+      <h2 class="section-title">Услуги и цены</h2>
+      <p class="section-sub">Нажмите «Выбрать», чтобы подставить услугу в запись</p>
+      <div class="tabs">
+        <button class="tab-btn active" data-cat="all">Все</button>
+        <button class="tab-btn" data-cat="nails">Маникюр</button>
+        <button class="tab-btn" data-cat="lashes">Ресницы</button>
+        <button class="tab-btn" data-cat="brows">Брови</button>
+      </div>
+      <div id="priceList"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Мои работы</h2>
+      <p class="section-sub">Примеры свежего покрытия и оформления взгляда</p>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://unsplash.com" alt="Маникюр"><span class="gallery-tag">Нюд + укрепление</span></div>
+        <div class="gallery-item"><img src="https://unsplash.com" alt="Френч"><span class="gallery-tag">Классический френч</span></div>
+        <div class="gallery-item"><img src="https://unsplash.com" alt="Ресницы"><span class="gallery-tag">Объём 2D</span></div>
+        <div class="gallery-item"><img src="https://unsplash.com" alt="Брови"><span class="gallery-tag">Архитектура бровей</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Отзывы клиентов</h2>
+      <p class="section-sub">Более 300 довольных девушек в Нягани</p>
+      <div class="review-card">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:4px;"><span>Екатерина М.</span><span style="color:#E5A93C;">★★★★★</span></div>
+        <p style="font-size:13px; color:var(--text-muted);">Хожу на маникюр уже полгода! Покрытие держится идеально, ни одной отслойки, очень аккуратная кутикула и уютная атмосфера.</p>
+      </div>
+      <div class="review-card">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:4px;"><span>Алина К.</span><span style="color:#E5A93C;">★★★★★</span></div>
+        <p style="font-size:13px; color:var(--text-muted);">Делала реснички 2D и оформление бровей. Всё заняло меньше двух часов, ресницы мягкие и совсем не ощущаются на глазах!</p>
+      </div>
+    </section>
+
+    <section id="booking">
+      <h2 class="section-title">Онлайн-запись</h2>
+      <p class="section-sub">Выберите услугу и день — подтвержу окошко за 5 минут</p>
+      <div class="booking-box">
+        <form id="bookingForm">
+          <div class="form-group"><label>Выберите услугу</label><select class="form-control" id="serviceSelect"></select></div>
+          <div class="form-group"><label>Ваше имя</label><input type="text" class="form-control" id="clientName" placeholder="Например, Мария" required></div>
+          <div class="form-group"><label>Телефон</label><input type="tel" class="form-control" id="clientPhone" placeholder="+7 (999) 000-00-00" required></div>
+          <div class="form-row">
+            <div class="form-group"><label>Дата</label><input type="date" class="form-control" id="bookingDate" required></div>
+            <div class="form-group"><label>Время</label><select class="form-control" id="bookingTime"><option>Утро (10:00–13:00)</option><option>День (13:00–17:00)</option><option>Вечер (17:00–20:00)</option></select></div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Записаться на процедуру</button>
+        </form>
+        <div class="success-msg" id="successBox">
+          <strong style="color:var(--accent); display:block; margin-bottom:4px;">✅ Заявка сформирована!</strong>
+          <p id="summaryText" style="margin-bottom:10px;"></p>
+          <a href="#" target="_blank" id="vkSendBtn" class="btn-primary" style="padding:10px 18px; font-size:13px;">Отправить мастеру в ВК</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-card" style="text-align:center;">
+      <h3 style="margin-bottom:6px;">Контакты и адрес</h3>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">📍 г. Нягань, 2-й микрорайон • Ежедневно 10:00–20:00</p>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <a href="tel:+79990000000" class="btn-small">📞 Позвонить</a>
+        <a href="https://vk.com" target="_blank" class="btn-small" style="background:var(--surface-soft); color:var(--text);">💬 Написать в ВК</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Студия красоты • Демо-версия сайта-визитки<br>
+    Адаптируем под ваши фото, прайс и соцсети за 1 день
+  </footer>
+
+  <script>
+    const services = [
+      { cat: 'nails', name: 'Комби-маникюр + гель-лак', desc: 'Снятие, маникюр, выравнивание и покрытие (1.5 ч)', price: '1 600 ₽' },
+      { cat: 'nails', name: 'Укрепление гелем / полигелем', desc: 'Для тонких ногтей + покрытие цветом (2 ч)', price: '1 900 ₽' },
+      { cat: 'nails', name: 'Наращивание ногтей', desc: 'Любая длина + дизайн 2 ногтей в подарок (2.5 ч)', price: '2 400 ₽' },
+      { cat: 'lashes', name: 'Наращивание ресниц (Классика / 1.5D)', desc: 'Естественный взгляд, носка до 5 недель (1.5 ч)', price: '1 800 ₽' },
+      { cat: 'lashes', name: 'Наращивание ресниц (Объём 2D–3D)', desc: 'Густые пушистые ресницы (2 ч)', price: '2 200 ₽' },
+      { cat: 'brows', name: 'Архитектура + окрашивание бровей', desc: 'Коррекция и стойкое окрашивание (45 мин)', price: '1 000 ₽' }
+    ];
+    const priceList = document.getElementById('priceList');
+    const select = document.getElementById('serviceSelect');
+    services.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = `${s.name} (${s.price})`;
+      opt.textContent = `${s.name} — ${s.price}`;
+      select.appendChild(opt);
+    });
+    function render(cat = 'all') {
+      priceList.innerHTML = '';
+      (cat === 'all' ? services : services.filter(s => s.cat === cat)).forEach(s => {
+        priceList.innerHTML += `<div class="service-card"><div><h3>${s.name}</h3><p>${s.desc}</p></div><div><span class="service-price">${s.price}</span><button class="select-btn" onclick="pick('${s.name} (${s.price})')">Выбрать</button></div></div>`;
+      });
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); render(b.dataset.cat);
+    });
+    window.pick = val => { select.value = val; document.getElementById('booking').scrollIntoView(); };
+    document.getElementById('bookingDate').valueAsDate = new Date();
+    document.getElementById('bookingForm').onsubmit = e => {
+      e.preventDefault();
+      const msg = `Здравствуйте! Меня зовут ${clientName.value} (${clientPhone.value}). Хочу записаться на: ${select.value}. Дата: ${bookingDate.value}, время: ${bookingTime.value}.`;
+      summaryText.textContent = msg;
+      vkSendBtn.href = `https://vk.me{encodeURIComponent(msg)}`;
+      successBox.style.display = 'block';
+    };
+    themeToggle.onclick = () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+      themeToggle.textContent = dark ? '🌙' : '☀️';
+    };
+    render();
+  </script>
+</body>
+</html>
